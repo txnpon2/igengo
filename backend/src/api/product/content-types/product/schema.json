@@ -1,0 +1,100 @@
+{
+  "kind": "collectionType",
+  "collectionName": "igenco_products",
+  "info": {
+    "singularName": "product",
+    "pluralName": "products",
+    "displayName": "Product"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "slug": {
+      "type": "string",
+      "required": true,
+      "unique": true
+    },
+    "code": {
+      "type": "string",
+      "required": true
+    },
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "category": {
+      "type": "enumeration",
+      "enum": [
+        "enterprise",
+        "service",
+        "ecommerce"
+      ],
+      "required": true
+    },
+    "audience": {
+      "type": "string",
+      "required": true
+    },
+    "core": {
+      "type": "boolean"
+    },
+    "deploy": {
+      "type": "string"
+    },
+    "icon": {
+      "type": "string"
+    },
+    "image": {
+      "type": "string"
+    },
+    "summary": {
+      "type": "text",
+      "required": true
+    },
+    "highlights": {
+      "type": "json",
+      "required": true
+    },
+    "features": {
+      "type": "json",
+      "required": true
+    },
+    "adminFeatures": {
+      "type": "json"
+    },
+    "userFeatures": {
+      "type": "json"
+    },
+    "gallerySubtitle": {
+      "type": "string"
+    },
+    "gallery": {
+      "type": "json"
+    },
+    "externalUrl": {
+      "type": "string"
+    },
+    "contact": {
+      "type": "json"
+    },
+    "brochures": {
+      "type": "json"
+    },
+    "subModules": {
+      "type": "json"
+    },
+    "pillarsTitle": {
+      "type": "string"
+    },
+    "pillarsDescription": {
+      "type": "text"
+    },
+    "pillars": {
+      "type": "json"
+    },
+    "closingSummary": {
+      "type": "text"
+    }
+  }
+}

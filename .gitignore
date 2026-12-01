@@ -9,3 +9,4 @@ igen-web-main
 scratch
 .DS_Store
 Thumbs.db
+.npm-cache/

@@ -1,0 +1,82 @@
+{
+  "kind": "collectionType",
+  "collectionName": "igenco_posts",
+  "info": {
+    "singularName": "post",
+    "pluralName": "posts",
+    "displayName": "News post"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "slug": {
+      "type": "string",
+      "required": true,
+      "unique": true
+    },
+    "category": {
+      "type": "string",
+      "required": true
+    },
+    "badge": {
+      "type": "string"
+    },
+    "displayDate": {
+      "type": "datetime",
+      "required": true
+    },
+    "author": {
+      "type": "string"
+    },
+    "authorRole": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "subtitle": {
+      "type": "string"
+    },
+    "excerpt": {
+      "type": "text",
+      "required": true
+    },
+    "body": {
+      "type": "text",
+      "required": true
+    },
+    "image": {
+      "type": "string",
+      "required": true
+    },
+    "imagePosition": {
+      "type": "string"
+    },
+    "imageCaption": {
+      "type": "string"
+    },
+    "certBadge": {
+      "type": "json"
+    },
+    "diagrams": {
+      "type": "json"
+    },
+    "highlights": {
+      "type": "json"
+    },
+    "gallery": {
+      "type": "json"
+    },
+    "diagramsTitle": {
+      "type": "string"
+    },
+    "diagramsSubtitle": {
+      "type": "string"
+    },
+    "downloadLink": {
+      "type": "json"
+    }
+  }
+}

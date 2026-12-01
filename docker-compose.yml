@@ -1,22 +1,68 @@
-# รันโหมดพัฒนา:  docker compose up --build
-# ตอนนี้มีเฉพาะหน้าบ้าน — เมื่อทำ Strapi เสร็จ ให้เพิ่ม service เข้ามา
-# หรือต่อเข้า network เดียวกับ PostgreSQL ที่คุณรันอยู่แล้ว (ดูส่วน networks ด้านล่าง)
 services:
   web:
     build:
       context: .
-      target: base
-    command: npm run dev -- --host 0.0.0.0
+      dockerfile: frontend/Dockerfile
+      target: prod
     ports:
-      - "3000:3000"
+      - "127.0.0.1:${WEB_PORT:-3002}:3000"
     environment:
-      NUXT_PUBLIC_STRAPI_URL: ${NUXT_PUBLIC_STRAPI_URL:-}
-    volumes:
-      - .:/app
-      - /app/node_modules
-    # networks: [backend]
+      NUXT_STRAPI_INTERNAL_URL: http://cms:1337
+      NUXT_LEGACY_NEWS_API_URL: ${LEGACY_NEWS_API_URL:-}
+      NUXT_LEGACY_NEWS_MEDIA_URL: ${LEGACY_NEWS_MEDIA_URL:-}
+      NUXT_LEGACY_NEWS_SITE_URL: ${LEGACY_NEWS_SITE_URL:-}
+      NUXT_PUBLIC_LEGACY_NEWS_ADMIN_URL: ${LEGACY_NEWS_ADMIN_URL:-}
+      NUXT_PUBLIC_CMS_ADMIN_URL: ${CMS_ADMIN_URL:-http://localhost:${CMS_PORT:-1337}/admin}
+    networks:
+      default:
+      legacy-news:
+    depends_on:
+      cms:
+        condition: service_healthy
 
-# networks:
-#   backend:
-#     external: true
-#     name: ชื่อ-network-ของ-postgres-ที่มีอยู่
+  cms:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    ports:
+      - "127.0.0.1:${CMS_PORT:-1337}:1337"
+    environment:
+      APP_KEYS: ${APP_KEYS:?Set APP_KEYS in .env}
+      ADMIN_JWT_SECRET: ${ADMIN_JWT_SECRET:?Set ADMIN_JWT_SECRET in .env}
+      API_TOKEN_SALT: ${API_TOKEN_SALT:?Set API_TOKEN_SALT in .env}
+      TRANSFER_TOKEN_SALT: ${TRANSFER_TOKEN_SALT:?Set TRANSFER_TOKEN_SALT in .env}
+      ENCRYPTION_KEY: ${ENCRYPTION_KEY:?Set ENCRYPTION_KEY in .env}
+      DATABASE_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - cms-uploads:/app/public/uploads
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:1337/_health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 5s
+      timeout: 3s
+      retries: 24
+
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: igenco
+      POSTGRES_USER: igenco
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "igenco", "-d", "igenco"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+volumes:
+  postgres-data:
+  cms-uploads:
+
+networks:
+  legacy-news:
+    name: ${LEGACY_NEWS_NETWORK:-igengo-news-link}
+    external: ${LEGACY_NEWS_EXTERNAL_NETWORK:-false}

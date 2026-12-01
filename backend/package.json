@@ -1,0 +1,19 @@
+{
+  "name": "igenco-cms",
+  "private": true,
+  "scripts": { "build": "strapi build", "start": "strapi start" },
+  "dependencies": {
+    "@strapi/strapi": "5.62.0",
+    "pg": "8.16.3",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.30.3",
+    "styled-components": "^6.1.19"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^18.3.0",
+    "@types/react-dom": "^18.3.0",
+    "typescript": "~5.9.3"
+  }
+}

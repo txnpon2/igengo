@@ -1,0 +1,15 @@
+services:
+  postgres:
+    ports: !reset []
+  backend:
+    ports: !override
+      - "127.0.0.1:1338:1337"
+  frontend:
+    ports: !override
+      - "127.0.0.1:3003:3000"
+    build:
+      dockerfile: ${IGENGO_LEGACY_ADMIN_DOCKERFILE:?Set IGENGO_LEGACY_ADMIN_DOCKERFILE}
+    volumes: !reset []
+    environment:
+      NUXT_PUBLIC_STRAPI_URL: http://localhost:1338
+      STRAPI_INTERNAL_URL: http://backend:1337

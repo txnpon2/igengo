@@ -1,14 +1,18 @@
 // ข้อมูลจำลอง (ย้ายมาจากต้นแบบ) — เมื่อ Strapi พร้อมจะถูกแทนที่ด้วยข้อมูลจาก API
-import type { CaseStudy, Category, HeroSlide, Post, Product, ServedCompany, SiteInfo } from '~/types/content'
+import type { CaseStudy, Category, HeroSlide, Post, Product, ServedCompany, SiteInfo } from './content'
 
 export const site: SiteInfo = {
   name: 'IGENCO',
   legalName: 'บริษัท ไอเจนโก้ จำกัด',
   phone: '0-2523-3559',
   phoneHref: '025233559',
-  email: 'info@igenco.co.th',
+  officePhone: '0-2523-3560',
+  mobilePhone: '063-5254850',
+  taxId: '0115553003741',
+  legalNameEn: 'IGENCO.Co.,Ltd',
+  email: 'sales@igenco.co.th',
   line: '@igenco',
-  address: 'อาคารจูเคี่ยวเล้ง ชั้น 3 ถนนพหลโยธิน แขวงอนุสาวรีย์ เขตบางเขน กรุงเทพมหานคร 10220',
+  address: '89/35 อาคารจูเคี่ยวเล้ง ชั้น 3 ถนนวิภาวดีรังสิต แขวงสนามบิน เขตดอนเมือง กรุงเทพมหานคร 10210',
   hours: 'จันทร์–ศุกร์ 08:30–17:30 น.',
 }
 
