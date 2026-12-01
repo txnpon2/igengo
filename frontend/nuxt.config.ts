@@ -10,10 +10,7 @@ export default defineNuxtConfig({
 
   runtimeConfig: {
     strapiInternalUrl: '',
-    legacyNewsApiUrl: '',
-    legacyNewsMediaUrl: '',
-    legacyNewsSiteUrl: '',
-    public: { strapiUrl: '', cmsAdminUrl: 'http://localhost:1337/admin', legacyNewsAdminUrl: '' },
+    public: { strapiUrl: '', cmsAdminUrl: 'http://localhost:1337/admin' },
   },
 
   routeRules: {

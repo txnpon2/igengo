@@ -41,20 +41,13 @@ Strapi จะให้ลงชื่อเข้าใช้ก่อนแก�
 หน้าแรก หน้ารวมข่าว และหน้ารายละเอียดข่าวตรวจข้อมูลที่เผยแพร่ทุก 3 วินาทีขณะที่แท็บมองเห็น
 ถ้าเปิดแอดมิน Strapi ผ่าน URL อื่น ให้ตั้ง `CMS_ADMIN_URL` ใน `.env`
 
-### ใช้หน้าแอดมินและข่าวของ newigenco1
+### ### จัดการข่าวและสินค้าใน igengo
 
-การตั้งค่า `LEGACY_NEWS_*` ใน `.env` เปิดการเชื่อมต่อโปรเจกต์เดิม
-เว็บที่พอร์ต 3002 อ่านข่าวและสินค้าที่เผยแพร่จาก Strapi เดิม ส่วนกรณีศึกษาใช้ CMS พอร์ต 1337
-`/admin` ส่งไปหน้าแอดมินเดิมที่พอร์ต 3003 และ Strapi เดิมเปิดที่พอร์ต 1338
+เว็บใช้ Strapi ของโปรเจกต์นี้สำหรับข่าว สินค้า และกรณีศึกษา
+เปิด http://localhost:3002/admin เพื่อเข้าสู่เมนูจัดการ หรือใช้ http://localhost:1337/admin โดยตรง
+ใน Content Manager ให้เลือก News post หรือ Product จากนั้นแก้ชื่อ รูป หรือเนื้อหาแล้วกด Publish
+ช่อง blocks ของข่าวและ detailBlocks ของสินค้าใช้ JSON array โดยลำดับใน array คือลำดับแสดงผล และ sortOrder ใช้จัดลำดับการ์ด
 
-หากต้องเปิดใหม่ ให้รันจากโฟลเดอร์ที่มี README นี้ โดยปรับพาธ `$legacyRepo` ตามเครื่อง
-
-```powershell
-$legacyRepo = (Resolve-Path ../newigenco1).Path
-$env:IGENGO_LEGACY_ADMIN_DOCKERFILE = (Resolve-Path ./legacy-news-admin.Dockerfile).Path.Replace('\', '/')
-docker compose --project-directory $legacyRepo -f "$legacyRepo/docker-compose.yml" -f docker-compose.newigenco1.yml up -d --build
-docker compose up -d
-```
-
-โปรเจกต์เดิมใช้ PostgreSQL volume และ uploads volume ชุดเดิม
-การเชื่อมข่าวใช้ REST API แบบอ่านอย่างเดียว และหน้าแอดมินเดิมใช้บัญชี Strapi เดิม
+ไฟล์สื่อที่ย้ายมาอยู่ใน frontend/public/images/migrated
+เมื่อ deploy หน้าบ้านนอก Docker ให้ตั้ง NUXT_STRAPI_INTERNAL_URL เป็น URL ของ Strapi ที่ระบบ deploy เข้าถึงได้
+และตั้ง NUXT_PUBLIC_CMS_ADMIN_URL เป็น URL แอดมิน Strapi สำหรับผู้ดูแล

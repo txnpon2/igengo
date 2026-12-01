@@ -1,6 +1,5 @@
 <script setup lang="ts">
-const { cmsAdminUrl, legacyNewsAdminUrl } = useRuntimeConfig().public
-if (legacyNewsAdminUrl) await navigateTo(legacyNewsAdminUrl, { external: true })
+const { cmsAdminUrl } = useRuntimeConfig().public
 const { formatDate, getProducts } = useContent()
 const { data: posts, refresh, status } = await useLiveNews()
 const { data: products } = await useAsyncData('admin-product-count', getProducts)

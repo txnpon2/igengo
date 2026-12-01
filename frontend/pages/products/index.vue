@@ -83,7 +83,7 @@ useSeoMeta({ title: 'ผลิตภัณฑ์และบริการ' })
                 <NuxtLink :to="`/products/${p.slug}`"  :style="{ '--product-hover': productAccent(p) }" class="hover:text-[var(--product-hover)] focus-visible:text-[var(--product-hover)] hover:underline">{{ p.code }}</NuxtLink>
                 <span class="ml-2 rounded-full bg-emerald-50 px-2 py-1 text-xs tabular-nums text-emerald-900" :aria-label="'ลำดับสินค้า ' + positions.get(p.slug)">{{ positions.get(p.slug) }}</span>
               </td>
-              <td class="p-4">{{ p.audience.replace('สำหรับ', '') }}</td>
+              <td class="p-4">{{ p.audience?.replace('สำหรับ', '') }}</td>
               <td class="p-4 text-slate-600">{{ p.summary }}</td>
               <td class="p-4 text-sm">{{ p.deploy }}</td>
               <td class="p-4 whitespace-nowrap">

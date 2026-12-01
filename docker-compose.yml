@@ -8,14 +8,7 @@ services:
       - "127.0.0.1:${WEB_PORT:-3002}:3000"
     environment:
       NUXT_STRAPI_INTERNAL_URL: http://cms:1337
-      NUXT_LEGACY_NEWS_API_URL: ${LEGACY_NEWS_API_URL:-}
-      NUXT_LEGACY_NEWS_MEDIA_URL: ${LEGACY_NEWS_MEDIA_URL:-}
-      NUXT_LEGACY_NEWS_SITE_URL: ${LEGACY_NEWS_SITE_URL:-}
-      NUXT_PUBLIC_LEGACY_NEWS_ADMIN_URL: ${LEGACY_NEWS_ADMIN_URL:-}
       NUXT_PUBLIC_CMS_ADMIN_URL: ${CMS_ADMIN_URL:-http://localhost:${CMS_PORT:-1337}/admin}
-    networks:
-      default:
-      legacy-news:
     depends_on:
       cms:
         condition: service_healthy
@@ -61,8 +54,3 @@ services:
 volumes:
   postgres-data:
   cms-uploads:
-
-networks:
-  legacy-news:
-    name: ${LEGACY_NEWS_NETWORK:-igengo-news-link}
-    external: ${LEGACY_NEWS_EXTERNAL_NETWORK:-false}

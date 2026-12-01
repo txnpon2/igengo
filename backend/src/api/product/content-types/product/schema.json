@@ -33,8 +33,7 @@
       "required": true
     },
     "audience": {
-      "type": "string",
-      "required": true
+      "type": "string"
     },
     "core": {
       "type": "boolean"
@@ -95,6 +94,26 @@
     },
     "closingSummary": {
       "type": "text"
+    },
+    "detailHeading": {
+      "type": "string"
+    },
+    "migrationSourceId": {
+      "type": "string",
+      "private": true
+    },
+    "sortOrder": {
+      "type": "integer",
+      "default": 0
+    },
+    "detailBody": {
+      "type": "text"
+    },
+    "detailBlocks": {
+      "type": "json"
+    },
+    "detailAccent": {
+      "type": "string"
     }
   }
 }

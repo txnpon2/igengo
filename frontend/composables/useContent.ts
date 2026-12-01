@@ -13,11 +13,13 @@ export const useContent = () => {
   const getProducts = (): Promise<Product[]> => list('products', products)
   const getCases = (): Promise<CaseStudy[]> => list('case-studies', cases)
   const getPosts = async (): Promise<(Post & { documentId?: string })[]> =>
-    [...(await list<Post & { displayDate?: string; documentId?: string }>('posts', posts))].map(post => ({ ...post, publishedAt: post.displayDate ?? post.publishedAt })).sort((a, b) =>
-      a.displayOrder !== undefined && b.displayOrder !== undefined
-        ? a.displayOrder - b.displayOrder
-        : b.publishedAt.localeCompare(a.publishedAt),
-    )
+    [...(await list<Post & { displayDate?: string; documentId?: string }>('posts', posts))]
+      .map(post => ({ ...post, publishedAt: post.displayDate ?? post.publishedAt }))
+      .sort((a, b) =>
+        a.displayOrder !== undefined && b.displayOrder !== undefined
+          ? a.displayOrder - b.displayOrder
+          : b.publishedAt.localeCompare(a.publishedAt),
+      )
 
   const getProduct = async (slug: string) => (await getProducts()).find((p) => p.slug === slug) ?? null
   const getPost = async (slug: string) => {

@@ -44,8 +44,7 @@
       "required": true
     },
     "body": {
-      "type": "text",
-      "required": true
+      "type": "text"
     },
     "image": {
       "type": "string",
@@ -77,6 +76,26 @@
     },
     "downloadLink": {
       "type": "json"
+    },
+    "detailHeading": {
+      "type": "string"
+    },
+    "migrationSourceId": {
+      "type": "string",
+      "private": true
+    },
+    "sortOrder": {
+      "type": "integer",
+      "default": 0
+    },
+    "blocks": {
+      "type": "json"
+    },
+    "readTime": {
+      "type": "string"
+    },
+    "displayOrder": {
+      "type": "integer"
     }
   }
 }
