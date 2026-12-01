@@ -11,5 +11,5 @@ export default defineEventHandler(async (event) => {
   }
   const { strapiInternalUrl } = useRuntimeConfig(event)
   if (!strapiInternalUrl) return { data: null }
-  return $fetch(`${strapiInternalUrl}/api/${collections[collection]}`, { timeout: 5000 })
+  return $fetch(`${strapiInternalUrl.replace(/\/$/, '')}/api/${collections[collection]}`, { timeout: 10000 })
 })
